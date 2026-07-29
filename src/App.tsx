@@ -3,6 +3,7 @@ import { PageRoute, SolarBundle } from './types';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { AiChatAgent } from './components/AiChatAgent';
 
 import { HomeView } from './views/HomeView';
 import { SolutionsView } from './views/SolutionsView';
@@ -88,6 +89,13 @@ export default function App() {
 
       {/* Global Footer */}
       <Footer onNavigate={handleNavigate} />
+
+      {/* Inbuilt AI Chat Agent (Navigates site & answers solar questions) */}
+      <AiChatAgent 
+        currentPage={currentPage}
+        onNavigate={handleNavigate}
+        onOpenBundleDetails={handleOpenBundleDetails}
+      />
 
       {/* Floating Sticky WhatsApp Button */}
       <FloatingWhatsApp currentBundleName={selectedBundle?.name} />
