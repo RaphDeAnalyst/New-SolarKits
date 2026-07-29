@@ -49,6 +49,12 @@ export const SOLAR_BUNDLES: SolarBundle[] = [
       }
     ],
     imageUrl: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?q=80&w=800&auto=format&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1509391365360-2e959784a276?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1548337138-e87d889cc369?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1592833159155-c62df135c88e?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1558441719-670b357021bc?q=80&w=1200&auto=format&fit=crop'
+    ],
     verifiedDispatchVideoUrl: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?q=80&w=800&auto=format&fit=crop',
     dispatchCount: 312,
     popular: false
@@ -101,6 +107,12 @@ export const SOLAR_BUNDLES: SolarBundle[] = [
       }
     ],
     imageUrl: 'https://images.unsplash.com/photo-1508873696983-2df515122519?q=80&w=800&auto=format&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1508873696983-2df515122519?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1613665813446-82a78c468a1d?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1509391365360-2e959784a276?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?q=80&w=1200&auto=format&fit=crop'
+    ],
     verifiedDispatchVideoUrl: 'https://images.unsplash.com/photo-1508873696983-2df515122519?q=80&w=800&auto=format&fit=crop',
     dispatchCount: 645,
     popular: true
@@ -153,6 +165,12 @@ export const SOLAR_BUNDLES: SolarBundle[] = [
       }
     ],
     imageUrl: 'https://images.unsplash.com/photo-1542336391-ae2936d8eff4?q=80&w=800&auto=format&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1542336391-ae2936d8eff4?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1558441719-670b357021bc?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1613665813446-82a78c468a1d?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1548337138-e87d889cc369?q=80&w=1200&auto=format&fit=crop'
+    ],
     verifiedDispatchVideoUrl: 'https://images.unsplash.com/photo-1542336391-ae2936d8eff4?q=80&w=800&auto=format&fit=crop',
     dispatchCount: 420,
     popular: true
@@ -196,6 +214,12 @@ export const SOLAR_BUNDLES: SolarBundle[] = [
       }
     ],
     imageUrl: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=800&auto=format&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1508873696983-2df515122519?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1548337138-e87d889cc369?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1592833159155-c62df135c88e?q=80&w=1200&auto=format&fit=crop'
+    ],
     verifiedDispatchVideoUrl: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=800&auto=format&fit=crop',
     dispatchCount: 288,
     popular: false
@@ -239,6 +263,12 @@ export const SOLAR_BUNDLES: SolarBundle[] = [
       }
     ],
     imageUrl: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=800&auto=format&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1509391365360-2e959784a276?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=1200&auto=format&fit=crop'
+    ],
     verifiedDispatchVideoUrl: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=800&auto=format&fit=crop',
     dispatchCount: 115,
     popular: false
@@ -268,6 +298,12 @@ export const SOLAR_BUNDLES: SolarBundle[] = [
       'Fixed pricing (Priced dynamically based on exact appliances)'
     ],
     imageUrl: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=800&auto=format&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1613665813446-82a78c468a1d?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1542336391-ae2936d8eff4?q=80&w=1200&auto=format&fit=crop'
+    ],
     verifiedDispatchVideoUrl: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=800&auto=format&fit=crop',
     dispatchCount: 180,
     popular: false

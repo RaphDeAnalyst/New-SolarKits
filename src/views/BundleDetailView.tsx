@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { SolarBundle, PageRoute } from '../types';
 import { SOLAR_BUNDLES } from '../data/solarData';
 import { BundleCard } from '../components/BundleCard';
@@ -14,10 +14,12 @@ import {
   MessageSquare, 
   Sliders, 
   Truck, 
-  Info, 
   ChevronRight,
-  Sparkles,
-  Share2
+  ChevronLeft,
+  Share2,
+  Maximize2,
+  X,
+  Camera
 } from 'lucide-react';
 
 interface BundleDetailViewProps {
@@ -31,6 +33,48 @@ export const BundleDetailView: React.FC<BundleDetailViewProps> = ({
   onNavigate,
   onSelectBundle
 }) => {
+  // Gallery images list (fallback to imageUrl if images array is empty)
+  const imageGallery = bundle.images && bundle.images.length > 0 
+    ? bundle.images 
+    : (bundle.imageUrl ? [bundle.imageUrl] : []);
+
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+
+  // Reset active image index when bundle changes
+  useEffect(() => {
+    setActiveImageIndex(0);
+    setIsLightboxOpen(false);
+  }, [bundle.id]);
+
+  // Keyboard navigation for Fullscreen Lightbox
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsLightboxOpen(false);
+      } else if (e.key === 'ArrowRight') {
+        setActiveImageIndex((prev) => (prev + 1) % imageGallery.length);
+      } else if (e.key === 'ArrowLeft') {
+        setActiveImageIndex((prev) => (prev - 1 + imageGallery.length) % imageGallery.length);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isLightboxOpen, imageGallery.length]);
+
+  const handlePrevImage = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setActiveImageIndex((prev) => (prev - 1 + imageGallery.length) % imageGallery.length);
+  };
+
+  const handleNextImage = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setActiveImageIndex((prev) => (prev + 1) % imageGallery.length);
+  };
+
   // Selected Config Options (if bundle has config groups)
   const [selectedConfigOptions, setSelectedConfigOptions] = useState<Record<string, string>>(() => {
     const initial: Record<string, string> = {};
@@ -167,27 +211,135 @@ export const BundleDetailView: React.FC<BundleDetailViewProps> = ({
       {/* Primary 2-Column Showcase */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
-        {/* Left Column (7 cols): Equipment Photos + Video Embed Player */}
-        <div className="lg:col-span-7 space-y-6">
+        {/* Left Column (7 cols): Image Carousel + Video Embed Player */}
+        <div className="lg:col-span-7 space-y-8">
           
-          {/* Main Equipment Asset Photo */}
-          {bundle.imageUrl && (
-            <div className="relative rounded-2xl overflow-hidden border border-[#2A2A2A] bg-black shadow-2xl group">
-              <img 
-                src={bundle.imageUrl} 
-                alt={bundle.name}
-                className="w-full h-[280px] sm:h-[380px] object-cover group-hover:scale-105 transition-transform duration-700"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none" />
-              <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono text-xs">
-                <span className="bg-black/80 text-emerald-400 border border-emerald-900/80 px-2.5 py-1 rounded font-bold">
-                  ✓ ALABA HUB ATTACHED ASSET
+          {/* Interactive Multi-Image Carousel */}
+          {imageGallery.length > 0 && (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between font-mono text-xs text-zinc-400">
+                <span className="flex items-center gap-2 font-bold text-white uppercase tracking-wider">
+                  <Camera className="w-4 h-4 text-[#FF3B1F]" />
+                  <span>EQUIPMENT PHOTO GALLERY</span>
                 </span>
-                <span className="bg-black/80 text-zinc-300 px-2.5 py-1 rounded">
-                  Serial Number Verified
+                <span className="text-zinc-400 font-mono text-[11px]">
+                  Photo {activeImageIndex + 1} of {imageGallery.length}
                 </span>
               </div>
+
+              {/* Main Active Image View with Navigation Controls */}
+              <div 
+                className="relative rounded-2xl overflow-hidden border border-[#2A2A2A] bg-black shadow-2xl group cursor-pointer"
+                onClick={() => setIsLightboxOpen(true)}
+              >
+                <img 
+                  src={imageGallery[activeImageIndex]} 
+                  alt={`${bundle.name} - Photo ${activeImageIndex + 1}`}
+                  className="w-full h-[300px] sm:h-[400px] object-cover transition-all duration-300"
+                  referrerPolicy="no-referrer"
+                />
+
+                {/* Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none" />
+
+                {/* Carousel Left Arrow Button */}
+                {imageGallery.length > 1 && (
+                  <button
+                    onClick={handlePrevImage}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 hover:bg-[#FF3B1F] text-white border border-white/20 flex items-center justify-center transition-all shadow-lg hover:scale-110 active:scale-95 z-10"
+                    aria-label="Previous photo"
+                  >
+                    <ChevronLeft className="w-6 h-6" />
+                  </button>
+                )}
+
+                {/* Carousel Right Arrow Button */}
+                {imageGallery.length > 1 && (
+                  <button
+                    onClick={handleNextImage}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 hover:bg-[#FF3B1F] text-white border border-white/20 flex items-center justify-center transition-all shadow-lg hover:scale-110 active:scale-95 z-10"
+                    aria-label="Next photo"
+                  >
+                    <ChevronRight className="w-6 h-6" />
+                  </button>
+                )}
+
+                {/* Top Badges & Full Screen Expand Trigger */}
+                <div className="absolute top-3 left-3 right-3 flex items-center justify-between font-mono text-xs z-10">
+                  <span className="bg-black/80 text-emerald-400 border border-emerald-900/80 px-2.5 py-1 rounded font-bold text-[11px]">
+                    ✓ ALABA HUB VERIFIED ASSET
+                  </span>
+
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setIsLightboxOpen(true);
+                    }}
+                    className="bg-black/80 hover:bg-[#FF3B1F] text-white border border-white/20 px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors shadow-md"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5" />
+                    <span>View Full Screen</span>
+                  </button>
+                </div>
+
+                {/* Bottom Image Caption & Index Indicators */}
+                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono text-xs z-10">
+                  <span className="text-zinc-300 text-[11px] bg-black/60 backdrop-blur px-2 py-0.5 rounded">
+                    Click to enlarge photo
+                  </span>
+
+                  {/* Dot Indicators */}
+                  {imageGallery.length > 1 && (
+                    <div className="flex items-center gap-1.5 bg-black/60 backdrop-blur px-2.5 py-1 rounded-full">
+                      {imageGallery.map((_, idx) => (
+                        <button
+                          key={idx}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setActiveImageIndex(idx);
+                          }}
+                          className={`w-2 h-2 rounded-full transition-all ${
+                            idx === activeImageIndex 
+                              ? 'bg-[#FF3B1F] w-4' 
+                              : 'bg-zinc-500 hover:bg-zinc-300'
+                          }`}
+                          aria-label={`Go to photo ${idx + 1}`}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Clickable Thumbnail Strip */}
+              {imageGallery.length > 1 && (
+                <div className="grid grid-cols-4 sm:grid-cols-6 gap-2.5 pt-1">
+                  {imageGallery.map((imgUrl, idx) => {
+                    const isActive = idx === activeImageIndex;
+                    return (
+                      <button
+                        key={idx}
+                        onClick={() => setActiveImageIndex(idx)}
+                        className={`relative rounded-xl overflow-hidden aspect-video border-2 transition-all bg-black ${
+                          isActive 
+                            ? 'border-[#FF3B1F] ring-2 ring-[#FF3B1F]/40 scale-105' 
+                            : 'border-[#2A2A2A] opacity-60 hover:opacity-100 hover:border-zinc-500'
+                        }`}
+                      >
+                        <img 
+                          src={imgUrl} 
+                          alt={`Thumbnail ${idx + 1}`}
+                          className="w-full h-full object-cover"
+                          referrerPolicy="no-referrer"
+                        />
+                        {isActive && (
+                          <div className="absolute inset-0 border-2 border-[#FF3B1F] pointer-events-none rounded-lg" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           )}
 
@@ -455,6 +607,100 @@ export const BundleDetailView: React.FC<BundleDetailViewProps> = ({
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
               />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Full-Screen Image Lightbox Modal */}
+      {isLightboxOpen && imageGallery.length > 0 && (
+        <div 
+          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6 animate-fadeIn font-mono"
+          onClick={() => setIsLightboxOpen(false)}
+        >
+          {/* Lightbox Top Header */}
+          <div 
+            className="flex items-center justify-between text-xs text-white z-20"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center gap-3">
+              <span className="bg-[#FF3B1F] text-white px-2.5 py-1 rounded font-bold uppercase text-[10px]">
+                FULL SCREEN PHOTO
+              </span>
+              <span className="text-zinc-300 font-bold hidden sm:inline">
+                {bundle.name}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-4">
+              <span className="text-zinc-400">
+                Photo {activeImageIndex + 1} of {imageGallery.length}
+              </span>
+              <button
+                onClick={() => setIsLightboxOpen(false)}
+                className="p-2 bg-[#2A2A2A] hover:bg-[#333333] text-zinc-300 hover:text-white rounded-xl transition-colors"
+                aria-label="Close lightbox"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+          </div>
+
+          {/* Lightbox Main Image & Arrow Nav */}
+          <div 
+            className="relative flex-1 flex items-center justify-center my-4 overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {imageGallery.length > 1 && (
+              <button
+                onClick={handlePrevImage}
+                className="absolute left-2 sm:left-6 z-20 w-12 h-12 rounded-full bg-black/70 hover:bg-[#FF3B1F] text-white border border-white/20 flex items-center justify-center transition-all shadow-2xl hover:scale-110 active:scale-95"
+                aria-label="Previous image"
+              >
+                <ChevronLeft className="w-7 h-7" />
+              </button>
+            )}
+
+            <img 
+              src={imageGallery[activeImageIndex]} 
+              alt={`${bundle.name} Full Screen ${activeImageIndex + 1}`}
+              className="max-h-[75vh] max-w-full object-contain rounded-xl shadow-2xl border border-[#2A2A2A]"
+              referrerPolicy="no-referrer"
+            />
+
+            {imageGallery.length > 1 && (
+              <button
+                onClick={handleNextImage}
+                className="absolute right-2 sm:right-6 z-20 w-12 h-12 rounded-full bg-black/70 hover:bg-[#FF3B1F] text-white border border-white/20 flex items-center justify-center transition-all shadow-2xl hover:scale-110 active:scale-95"
+                aria-label="Next image"
+              >
+                <ChevronRight className="w-7 h-7" />
+              </button>
+            )}
+          </div>
+
+          {/* Lightbox Bottom Thumbnail Bar */}
+          <div 
+            className="flex items-center justify-center gap-2 overflow-x-auto pb-2 z-20"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {imageGallery.map((url, idx) => (
+              <button
+                key={idx}
+                onClick={() => setActiveImageIndex(idx)}
+                className={`w-16 h-12 rounded-lg overflow-hidden border-2 transition-all shrink-0 bg-black ${
+                  idx === activeImageIndex 
+                    ? 'border-[#FF3B1F] scale-105 shadow-lg' 
+                    : 'border-zinc-700 opacity-50 hover:opacity-100'
+                }`}
+              >
+                <img 
+                  src={url} 
+                  alt={`Thumbnail ${idx + 1}`}
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
+              </button>
             ))}
           </div>
         </div>

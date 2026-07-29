@@ -44,6 +44,7 @@ export interface SolarBundle {
   whatsNotIncluded: string[];
   configGroups?: ConfigGroup[];
   imageUrl?: string;
+  images?: string[];
   verifiedDispatchVideoUrl?: string;
   dispatchCount: number;
   popular?: boolean;
