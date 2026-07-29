@@ -1,0 +1,6 @@
+{
+  "name": "SolarKit.shop",
+  "description": "Lead generation platform for high-reliability solar energy equipment and bundles in Alaba International Market, Lagos, Nigeria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
